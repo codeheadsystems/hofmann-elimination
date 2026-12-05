@@ -427,6 +427,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `ctutils`, fixed in 0.4.4) failed the `cargo audit` CI step. The lockfile now resolves
   `crypto-bigint` 0.7.10 and `ctutils` 0.4.6. A library's lockfile does not travel to its
   consumers, so downstream crates should run `cargo update -p crypto-bigint -p ctutils` too.
+- **`hofmann-rust` resolved `curve25519-dalek` 5.0.0**, affected by RUSTSEC-2026-0620 (scalar
+  multiplication arithmetic bug in the AVX-512 backend), fixed in 5.1.0. The advisory failed the
+  `cargo audit` CI step on every open pull request. Unlike the entry above, this is a direct
+  dependency, so the requirement in `Cargo.toml` is raised from `5` to `5.1` and downstream
+  crates pick up the fixed version without a manual `cargo update`.
 
 ### Breaking changes
 
