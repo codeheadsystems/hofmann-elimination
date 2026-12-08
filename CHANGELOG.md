@@ -432,6 +432,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `cargo audit` CI step on every open pull request. Unlike the entry above, this is a direct
   dependency, so the requirement in `Cargo.toml` is raised from `5` to `5.1` and downstream
   crates pick up the fixed version without a manual `cargo update`.
+- **`hofmann-rust`'s `Cargo.lock` pinned `serde_json` 1.0.154**, affected by RUSTSEC-2026-0650
+  (parsing a `Value` from untrusted input can overflow the stack), RUSTSEC-2026-0649
+  (deserializing `RawValue` from a map skips JSON validation), both fixed in 1.0.157, and
+  RUSTSEC-2026-0659 (a `bool` map key can produce a non-UTF-8 error message), fixed in 1.0.156.
+  The advisories failed the `cargo audit` CI step on every open pull request. `serde_json` is a
+  dev-dependency used only by the test suite, so it never reaches the published crate; the
+  lockfile now resolves 1.0.157 and `Cargo.toml` is unchanged.
 
 ### Breaking changes
 
