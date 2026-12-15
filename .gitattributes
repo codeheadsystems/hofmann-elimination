@@ -4,8 +4,10 @@
 # Linux start script should use lf
 /gradlew        text eol=lf
 
-# These are Windows script files and should use crlf
-*.bat           text eol=crlf
+# Windows script files are stored and checked out as-is, with crlf. Don't use
+# "text eol=crlf": wrapper updates commit gradlew.bat with crlf in the blob, which
+# that rule then reports as permanently modified.
+*.bat           -text
 
 # Binary files should be left untouched
 *.jar           binary
