@@ -3,17 +3,17 @@
 
 [versions]
 assertj = "3.27.7"
-auth0-jwt = "4.6.1"
-bouncy-castle = "1.86"
+auth0-jwt = "4.6.2"
+bouncy-castle = "1.87"
 dropwizard = "5.0.2"
-spring-boot = "4.1.1"
-jackson = '2.22.3'
-jackson-annotations = '2.22'
-tools-jackson = '3.2.3'
+spring-boot = "4.2.0"
+jackson = '2.23.0'
+jackson-annotations = '2.23'
+tools-jackson = '3.3.0'
 jakarta-rs-api = '4.0.0'
 jakarta-servlet-api = '6.1.0'
 junit-jupiter = "6.1.3"
-mockito = '5.24.0'
+mockito = '5.25.0'
 slf4j = '2.0.20'
 
 [libraries]

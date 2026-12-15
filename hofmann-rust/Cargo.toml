@@ -30,7 +30,7 @@ rand = "0.10"
 rand_core = "0.10"
 
 # Ristretto255 / Curve25519
-curve25519-dalek = { version = "5", features = ["rand_core"] }
+curve25519-dalek = { version = "5.1", features = ["rand_core"] }
 
 # Constant-time comparison
 subtle = "2.6"

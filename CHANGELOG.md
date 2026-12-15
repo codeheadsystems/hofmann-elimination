@@ -400,6 +400,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   SETTINGS ACK), both fixed in 5.4.3. Floored via a `testImplementation` constraint rather than
   `api`, since these never appear outside this module's own test classpath — nothing published
   from this module depends on them.
+- **`vite` pulled a vulnerable `source-map-js`, dev-only** (`hofmann-typescript`): its `postcss`
+  dependency resolved `source-map-js` 1.2.1, one patch behind GHSA-68fv-2mgg-jv7q (event-loop
+  DoS through indexed source-map section offsets), fixed in 1.2.2. Raised in the lockfile only;
+  the package is a build-time dependency and is not bundled into the published library.
 
 #### Medium
 
@@ -416,6 +420,33 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `dependencies {}` block, the floor is declared on `buildscript.configurations.classpath`
   instead of the `constraints` block used for every other entry in this section — the only
   mechanism Gradle exposes for constraining a plugin's own transitive dependency.
+- **`hofmann-rust`'s `Cargo.lock` pinned `crypto-bigint` 0.7.5 and `ctutils` 0.4.2**, both
+  reached through the `p256`/`p384`/`p521` curve crates. RUSTSEC-2026-0387 (timing variability
+  in `crypto-bigint` operations intended to be constant-time, fixed in 0.7.6; 0.7.5 is also
+  yanked) and RUSTSEC-2026-0385 (non-constant-time mask generation and `u128` comparisons in
+  `ctutils`, fixed in 0.4.4) failed the `cargo audit` CI step. The lockfile now resolves
+  `crypto-bigint` 0.7.10 and `ctutils` 0.4.6. A library's lockfile does not travel to its
+  consumers, so downstream crates should run `cargo update -p crypto-bigint -p ctutils` too.
+- **`hofmann-rust` resolved `curve25519-dalek` 5.0.0**, affected by RUSTSEC-2026-0620 (scalar
+  multiplication arithmetic bug in the AVX-512 backend), fixed in 5.1.0. The advisory failed the
+  `cargo audit` CI step on every open pull request. Unlike the entry above, this is a direct
+  dependency, so the requirement in `Cargo.toml` is raised from `5` to `5.1` and downstream
+  crates pick up the fixed version without a manual `cargo update`.
+- **`hofmann-rust`'s `Cargo.lock` pinned `serde_json` 1.0.154**, affected by RUSTSEC-2026-0650
+  (parsing a `Value` from untrusted input can overflow the stack), RUSTSEC-2026-0649
+  (deserializing `RawValue` from a map skips JSON validation), both fixed in 1.0.157, and
+  RUSTSEC-2026-0659 (a `bool` map key can produce a non-UTF-8 error message), fixed in 1.0.156.
+  The advisories failed the `cargo audit` CI step on every open pull request. `serde_json` is a
+  dev-dependency used only by the test suite, so it never reaches the published crate; the
+  lockfile now resolves 1.0.157 and `Cargo.toml` is unchanged.
+- **`hofmann-rust`'s `Cargo.lock` pinned `ecdsa` 0.17.0 and `p521` 0.14.0**, affected by
+  RUSTSEC-2026-0675 (P-521 prehash signing reuses the RFC 6979 nonce and discloses the private
+  key) and RUSTSEC-2026-0662 (`p521` digest/prehash signing can leak private keys), fixed in
+  0.17.1 and 0.14.1. Both old versions are also yanked, as are `serde`, `serde_core` and
+  `serde_derive` 1.0.229; together these failed the `cargo audit` CI step on open pull requests.
+  This crate does no ECDSA signing. The lockfile now resolves the fixed versions and
+  `serde` 1.0.230. `Cargo.toml` is unchanged, so downstream crates that sign with P-521 should
+  run `cargo update -p ecdsa -p p521` too.
 
 ### Breaking changes
 
