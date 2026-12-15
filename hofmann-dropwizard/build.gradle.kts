@@ -21,13 +21,13 @@ dependencies {
         // Client/Core 5.x, test-scope only — these never reach a published consumer of this
         // module. Floored on testImplementation (not api) to match that: the constraint has
         // nothing to bind to outside this module's own test classpath.
-        testImplementation("org.apache.httpcomponents.client5:httpclient5:5.6.5") {
+        testImplementation("org.apache.httpcomponents.client5:httpclient5:5.6.6") {
             because("GHSA-hjcp-jmpx-g3qm: connection leak on Content-Encoding decode error leads to pool exhaustion DoS, fixed in 5.6.3")
         }
-        testImplementation("org.apache.httpcomponents.core5:httpcore5:5.5") {
+        testImplementation("org.apache.httpcomponents.core5:httpcore5:5.5.1") {
             because("GHSA-hf6x-8p5f-cgmf: HTTP/1 header parsing memory-exhaustion DoS, fixed in 5.4.3")
         }
-        testImplementation("org.apache.httpcomponents.core5:httpcore5-h2:5.5") {
+        testImplementation("org.apache.httpcomponents.core5:httpcore5-h2:5.5.1") {
             because("GHSA-v3jc-474w-2wm6: HPackDecoder unlimited header list size before SETTINGS ACK, fixed in 5.4.3")
         }
     }
