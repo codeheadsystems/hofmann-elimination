@@ -439,6 +439,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   The advisories failed the `cargo audit` CI step on every open pull request. `serde_json` is a
   dev-dependency used only by the test suite, so it never reaches the published crate; the
   lockfile now resolves 1.0.157 and `Cargo.toml` is unchanged.
+- **`hofmann-rust`'s `Cargo.lock` pinned `ecdsa` 0.17.0 and `p521` 0.14.0**, affected by
+  RUSTSEC-2026-0675 (P-521 prehash signing reuses the RFC 6979 nonce and discloses the private
+  key) and RUSTSEC-2026-0662 (`p521` digest/prehash signing can leak private keys), fixed in
+  0.17.1 and 0.14.1. Both old versions are also yanked, as are `serde`, `serde_core` and
+  `serde_derive` 1.0.229; together these failed the `cargo audit` CI step on open pull requests.
+  This crate does no ECDSA signing. The lockfile now resolves the fixed versions and
+  `serde` 1.0.230. `Cargo.toml` is unchanged, so downstream crates that sign with P-521 should
+  run `cargo update -p ecdsa -p p521` too.
 
 ### Breaking changes
 
